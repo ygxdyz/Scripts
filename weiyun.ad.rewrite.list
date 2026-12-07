@@ -1,9 +1,0 @@
-# 规则名称: weiyun.ad.rewrite
-# 更新时间: 2026-12-07
-# 说明: 微云天枢广告接口路径级拦截（QX 重写订阅）
-#   拦截 weiyun.com/api/v3/advertise/ 整段路径——getads 广告拉取、
-#   useractionreport 行为上报及未来新增广告接口全部拒绝
-#   返回空 JSON {}，App 判定无广告 → 跳过开屏直进主页
-# 注意: 需在 QX 本地 [mitm] 段添加 hostname = www.weiyun.com（一次性）
-
-^https?:\/\/www\.weiyun\.com\/api\/v3\/advertise\/ url reject-dict
