@@ -1,13 +1,8 @@
 # 规则名称: weiyun.ad.rewrite
-# 更新时间: 2026-12-07
-# 说明: 微云天枢广告接口路径级拦截（QX 重写订阅，纯官方格式）
+# 说明: 微云天枢广告接口路径级拦截
 #   拦截 weiyun.com/api/v3/advertise/ 整段路径——getads 广告拉取、
 #   useractionreport 行为上报及未来新增广告接口全部拒绝
 #   返回空 JSON {}，App 判定无广告 → 跳过开屏直进主页
-#
-# MitM 配置（官方文档规定 hostname 只能在本地 [mitm] 段设置）:
-#   QX → 设置 → MitM → Hostname 追加 www.weiyun.com（一次性操作）
-#   注: 若使用 KOP-XIAO 等资源解析器，解析器可识别 hostname 行自动加入，
-#       但那属于解析器功能而非 QX 原生语法，故本文件不使用该写法
+#   QX → 设置 → MitM → Hostname:www.weiyun.com
 
 ^https?:\/\/www\.weiyun\.com\/api\/v3\/advertise\/ url reject-dict
